@@ -36,27 +36,32 @@ const ease = [0.22, 1, 0.36, 1] as const;
 type Icon = React.ComponentType<{ className?: string }>;
 
 const experience: { role: string; org: string; where: string; period: string; tag: string; icon: Icon; summary: string; more: string[]; tech: string[] }[] = [
-  { role: "AI Engineer Intern", org: "CruvixAI", where: "Hyderabad, India", period: "Jun 2026 to Present", tag: "Current", icon: Bot,
-    summary: "Building a PyBullet simulation where a robotic arm does pick-and-place on cluttered shelves, using open-source VLMs from HuggingFace to ground natural-language instructions to specific objects.",
-    more: [
-      "Designing a systematic evaluation framework across instruction complexity and clutter density to find VLM failure modes: similar-object confusion, vague-instruction sensitivity, partial occlusion.",
-      "Authoring a research paper on grounding-accuracy benchmarks and failure analysis at the intersection of NLP and computer vision.",
-    ],
-    tech: ["PyBullet", "HuggingFace VLMs", "PyTorch", "Robotics"] },
-  { role: "Research Assistant", org: "National University of Singapore", where: "Singapore · Prof. Daren Ler", period: "Mar 2026 to Present", tag: "Research", icon: Microscope,
+  { role: "Research Assistant", org: "National University of Singapore", where: "Singapore · Prof. Daren Ler", period: "Mar 2026 to Present", tag: "Current", icon: Microscope,
     summary: "Investigating whether a meta-learning system can automatically pick the best LLM prompting strategy (zero-shot, few-shot, RAG) for a given NLP task.",
     more: [
       "Benchmarked three strategies across 7 sentiment datasets (IMDB, SST-2, Yelp, Amazon, Emotion, Tweet, Rotten Tomatoes) using macro F1.",
       "Extracted meta-features (text length, vocab size, training-set size, class entropy, label imbalance) and trained a Random Forest meta-learner that beats trial-and-error baselines.",
     ],
     tech: ["Meta-Learning", "LLMs", "Random Forest", "Python"] },
-  { role: "Technology Intern", org: "Deloitte", where: "India", period: "Jul 2025 to Dec 2025", tag: "Industry", icon: Briefcase,
+  { role: "AI Engineer Intern", org: "CruvixAI", where: "Hyderabad, India", period: "Jun 2026 to Sep 2026", tag: "Industry", icon: Bot,
+    summary: "Built a simulated warehouse in PyBullet where a custom dual-arm mobile robot uses an open vision-language model to find a requested item on cluttered shelves and deliver it to a drop-off station.",
+    more: [
+      "Designed the robot from scratch (custom URDF, two 6-DoF arms with grippers) and an 18-cupboard, 3-aisle warehouse holding 72 objects.",
+      "Built a scan-then-fetch controller: the robot maps every shelf with the VLM once, then fetches any requested item straight from memory.",
+      "Compared a large hosted VLM against lightweight local models, and analysed failure modes like confusing near-identical colours.",
+    ],
+    tech: ["PyBullet", "HuggingFace VLMs", "PyTorch", "Robotics"] },
+  { role: "Technology Intern", org: "Deloitte", where: "Sydney", period: "Jul 2025 to Dec 2025", tag: "Industry", icon: Briefcase,
     summary: "Architected and deployed a real-time manufacturing dashboard tracking machine performance across 4 factories, with live fault detection.",
     more: [
       "Built end-to-end pipelines that ingest multi-source JSON telemetry, standardise it, and surface clean metrics for operations teams.",
       "Wrote the project proposal (UI/UX, role-based access, estimates, phased delivery), approved by senior stakeholders.",
     ],
     tech: ["Python", "Data Pipelines", "Dashboarding", "RBAC"] },
+  { role: "Events Associate", org: "Google Developers Club", where: "Sydney", period: "Sep 2026 to Present", tag: "Leadership", icon: Code2,
+    summary: "Part of the events team at the Google Developers Club, helping plan and run events for the student developer community.",
+    more: [],
+    tech: ["Events", "Developer Community"] },
   { role: "Executive Member", org: "USYD Robotics Club", where: "Sydney", period: "Aug 2025 to Dec 2025", tag: "Leadership", icon: Cpu,
     summary: "Represented USYD in RoboWars and the Autonomous Robotics Challenge with ROS, Arduino and Raspberry Pi systems.",
     more: ["Engineered the USRC × ANT61 Hackathon (100+ participants, 48 hours): a real-time satellite-threat-detection challenge in React, TypeScript and WebSockets, and judged all finals."],
@@ -67,18 +72,18 @@ const experience: { role: string; org: string; where: string; period: string; ta
     tech: ["Event Ops", "Community"] },
 ];
 
-const projects: { name: string; tagline: string; period: string; category: string; status?: string; icon: Icon; bullets: string[]; tech: string[]; bg: string }[] = [
+const projects: { name: string; tagline: string; period: string; category: string; status?: string; icon: Icon; bullets: string[]; tech: string[]; bg: string; url?: string }[] = [
   { name: "ThinkPost", tagline: "AI-powered LinkedIn content SaaS", period: "Jan 2026 to Present", category: "AI Product · Full-stack", status: "Live", icon: Sparkles,
     bullets: [
       "Turns text, YouTube transcripts, PDFs and voice memos into structured LinkedIn posts, built on Next.js, Supabase and Groq.",
       "Post formats (Personal Story, Data Insight, Hot Take, How-To), hook-strength scoring, content calendar, drafts and analytics.",
       "Supabase auth, template system and admin dashboard, deployed on Vercel with a full marketing site.",
     ],
-    tech: ["Next.js", "Supabase", "Groq API", "Vercel", "TypeScript"], bg: "linear-gradient(135deg,#f2a03d,#e0531f)" },
-  { name: "VLM Manipulation Pipeline", tagline: "Language to action for robot arms", period: "Jun 2026 to Present", category: "Robotics · Research", status: "Research", icon: Wrench,
+    tech: ["Next.js", "Supabase", "Groq API", "Vercel", "TypeScript"], bg: "linear-gradient(135deg,#f2a03d,#e0531f)", url: "https://thinkpost.ai" },
+  { name: "VLM Manipulation Pipeline", tagline: "Language to action for robot arms", period: "Jun to Sep 2026 · CruvixAI", category: "Robotics · Research", status: "Research", icon: Wrench,
     bullets: [
-      "PyBullet arm doing language-conditioned pick-and-place on cluttered shelves.",
-      "Open-source HuggingFace VLMs ground instructions to objects; systematic eval across complexity and clutter density.",
+      "A custom dual-arm mobile robot scans 18 warehouse cupboards with a vision-language model, then fetches any requested item on demand.",
+      "Single-axis grasping keeps the arm from knocking neighbouring items, and the study measures how hosted and on-device VLMs cope with clutter.",
     ],
     tech: ["PyBullet", "HuggingFace", "VLM", "Python"], bg: "linear-gradient(135deg,#5b6cf0,#2c2f8f)" },
   { name: "Autonomous Tracked Robot", tagline: "Raspberry Pi-powered rover", period: "Sep 2025 to Nov 2025", category: "Robotics", icon: Bot,
@@ -107,6 +112,12 @@ const projects: { name: string; tagline: string; period: string; category: strin
     tech: ["React", "TailwindCSS", "Node.js"], bg: "linear-gradient(135deg,#e0607a,#8f1f3a)" },
 ];
 
+const featured = [
+  { big: "Top 100", of: "Australia-wide", title: "SEEK Top 100 Future Leaders 2027", body: "Selected among Australia's Top 100 Future Leaders.", tone: "dark" },
+  { big: "Top 10", of: "Finalist", title: "Quantium AI & Data Science Future Leader Award", body: "Top 10 finalist for Quantium's AI & Data Science Future Leader Award, part of the SEEK program.", tone: "orange" },
+  { big: "Citizen", of: "Award", title: "Sydney Citizen Award", body: "Presented by the University of Sydney's Vice-Chancellor and President, Professor Mark Scott, and Deputy Vice-Chancellor (Community and Leadership), Professor Lucy Marshall.", tone: "light" },
+];
+
 const honors = [
   { big: "Top 4", of: "of 200+", title: "SUBAA × SUDATA Datathon", when: "Oct 2025", icon: Trophy,
     body: "Sparse, synthetic logistics data. Engineered domain features (Fuel Efficiency Index, Congestion Stress, Logistics Resilience) with TabTransformers and XGBoost." },
@@ -133,8 +144,9 @@ const skills: { group: string; icon: Icon; items: string[] }[] = [
 ];
 
 const nowItems = [
-  "Grounding language into robot pick-and-place with VLMs at CruvixAI",
   "Running meta-learning experiments across 7 NLP datasets at NUS",
+  "SEEK Top 100 Future Leaders 2027, and a Quantium Top 10 finalist",
+  "Helping run developer events at the Google Developers Club",
   "Shipping ThinkPost: calendar, analytics and an admin dashboard",
   "Open to AI and robotics internships and research collaborations",
 ];
@@ -165,8 +177,8 @@ function Words({ text, delay = 0, className = "" }: { text: string; delay?: numb
   return (
     <>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-          <motion.span className={`inline-block ${className}`} initial={{ y: "110%" }} animate={{ y: 0 }}
+        <span key={i} className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+          <motion.span className={`inline-block pb-[0.12em] ${className}`} initial={{ y: "110%" }} animate={{ y: 0 }}
             transition={{ duration: 0.9, ease, delay: delay + i * 0.07 }}>
             {w}&nbsp;
           </motion.span>
@@ -352,9 +364,9 @@ function IdCard() {
   const srx = useSpring(rx, { stiffness: 150, damping: 15 }), sry = useSpring(ry, { stiffness: 150, damping: 15 });
   const shine = useTransform([mx, my] as MotionValue<number>[], ([x, y]: number[]) => `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.55), transparent 45%)`);
   const rows = [
-    { k: "Now", v: "AI Engineer Intern", at: "CruvixAI" },
     { k: "Research", v: "Research Assistant", at: "NUS" },
     { k: "Study", v: "Advanced Computing", at: "Univ. of Sydney" },
+    { k: "Honour", v: "SEEK Top 100", at: "Future Leaders" },
   ];
   return (
     <div className="relative mx-auto w-full max-w-[380px] [perspective:1200px]">
@@ -375,9 +387,8 @@ function IdCard() {
         <div className="relative flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">
           <span>Build with Saksham</span><span>ID · 2026</span>
         </div>
-        <div className="relative mx-auto mt-6 h-24 w-24 rounded-full bg-card p-1.5" style={{ transform: "translateZ(40px)" }}>
-          {/* Swap for a photo: <img src="/saksham.jpg" alt="Saksham Jain" className="h-full w-full rounded-full object-cover" /> */}
-          <div className="grid h-full w-full place-items-center rounded-full bg-foreground font-display text-4xl italic text-background">SJ</div>
+        <div className="relative mx-auto mt-4 h-28 w-28 rounded-full bg-card p-1.5" style={{ transform: "translateZ(40px)" }}>
+          <img src="/saksham.jpg" alt="Saksham Jain" width={400} height={400} className="h-full w-full rounded-full object-cover" />
           <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-[3px] border-card bg-emerald-500" />
         </div>
         <div className="relative mt-4 text-center" style={{ transform: "translateZ(30px)" }}>
@@ -405,9 +416,9 @@ function IdCard() {
       </motion.div>
 
       {[
-        { t: "Dalyell Scholar", c: "-left-10 top-24", d: 0 },
-        { t: "Top 4 × 2", c: "-right-8 top-48", d: 1.2 },
-        { t: "2 papers", c: "-left-6 bottom-20", d: 0.6 },
+        { t: "🏆 Sydney Citizen Award", c: "-left-16 top-24", d: 0 },
+        { t: "Quantium Top 10", c: "-right-10 top-24", d: 1.2 },
+        { t: "Dalyell Scholar", c: "-left-8 bottom-20", d: 0.6 },
       ].map(b => (
         <motion.div key={b.t} className={`absolute ${b.c} hidden rounded-full border border-border bg-card px-3.5 py-2 text-sm font-semibold shadow-lg xl:block`}
           initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
@@ -467,7 +478,7 @@ function Hero() {
 
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}
             className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Dalyell Scholar studying Advanced Computing at the University of Sydney. I research LLM strategy selection at NUS and teach robot arms to follow plain English at CruvixAI.
+            Dalyell Scholar studying Advanced Computing at the University of Sydney. I research LLM strategy selection at NUS and taught robot arms to follow plain English at CruvixAI.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }} className="mt-9 flex flex-wrap items-center gap-3">
@@ -499,7 +510,7 @@ function Hero() {
 /* ============================== Marquee ============================== */
 function Marquee() {
   const a = ["Foundation Models", "Vision-Language Robotics", "Meta-Learning", "Agentic Systems", "PyTorch", "HuggingFace", "ROS", "Next.js", "Supabase", "AWS"];
-  const b = ["Dalyell Scholar", "Top 4 Datathon", "Top 4 Hackathon", "NVIDIA DLI ×2", "Peer-reviewed research", "UG High Honour Roll", "NUS Research Assistant", "Deloitte"];
+  const b = ["SEEK Top 100 Future Leaders", "Sydney Citizen Award", "Quantium Top 10 Finalist", "Dalyell Scholar", "Google Developers Club", "Top 4 Datathon", "Top 4 Hackathon", "NVIDIA DLI ×2", "Peer-reviewed research", "UG High Honour Roll", "NUS Research Assistant", "Deloitte"];
   const Row = ({ items, reverse = false }: { items: string[]; reverse?: boolean }) => (
     <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
       <div className="flex shrink-0 gap-3 py-1.5" style={{ animation: `ticker 45s linear infinite ${reverse ? "reverse" : ""}` }}>
@@ -523,8 +534,8 @@ function Marquee() {
 function CitiesMap() {
   const pts = [
     { name: "Jaipur", note: "Roots", x: 70, y: 70, left: false },
-    { name: "Singapore", note: "NUS · Research", x: 170, y: 160, left: true },
-    { name: "Sydney", note: "USYD · Home base", x: 270, y: 245, left: false },
+    { name: "Singapore", note: "NUS · Exchange + research", x: 170, y: 160, left: true },
+    { name: "Sydney", note: "USYD (main) · Deloitte", x: 270, y: 245, left: false },
   ];
   return (
     <svg viewBox="0 0 420 300" className="h-full w-full">
@@ -585,14 +596,14 @@ function Bento() {
           <div className="h-[260px] md:absolute md:inset-x-4 md:bottom-2 md:top-10 md:h-auto"><CitiesMap /></div>
         </Reveal>
         <Reveal delay={0.05} className={card}>
-          <div className="font-display text-7xl leading-none"><CountUp to={2} /></div>
-          <div className="mt-3 font-medium">Peer-reviewed papers</div>
-          <div className="text-sm text-muted-foreground">One published, one in progress</div>
+          <div className="font-display text-7xl leading-none"><CountUp to={3} /></div>
+          <div className="mt-3 font-medium">Published papers</div>
+          <div className="text-sm text-muted-foreground">Finance, LLMs and robotics</div>
         </Reveal>
         <Reveal delay={0.1} className={`${card} !border-transparent bg-foreground text-background`}>
           <Trophy className="h-5 w-5 text-accent" />
-          <div className="mt-3 font-display text-6xl leading-none">Top 4<span className="text-accent">×2</span></div>
-          <div className="mt-2 text-sm text-background/70">Datathon of 200+ and hackathon of 150+</div>
+          <div className="mt-3 font-display text-6xl leading-none">Top <CountUp to={100} /></div>
+          <div className="mt-2 text-sm text-background/70">SEEK Future Leaders 2027, across Australia</div>
         </Reveal>
         <Reveal delay={0.15} className={`${card} !border-transparent text-white`}>
           <div className="absolute inset-0 bg-gradient-to-br from-[#f2a03d] to-accent" />
@@ -604,9 +615,9 @@ function Bento() {
           </div>
         </Reveal>
         <Reveal delay={0.2} className={card}>
-          <div className="font-display text-7xl leading-none">HD</div>
-          <div className="mt-3 font-medium">Average in Computer Science</div>
-          <div className="text-sm text-muted-foreground">UG High Honour Roll 2025</div>
+          <div className="font-display text-7xl leading-none">Top 4<span className="text-accent">×2</span></div>
+          <div className="mt-3 font-medium">Datathon and hackathon</div>
+          <div className="text-sm text-muted-foreground">Fields of 200+ and 150+</div>
         </Reveal>
         <Reveal delay={0.1} className={`${card} md:col-span-2`}>
           <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -639,13 +650,13 @@ function ExpItem({ e, i }: { e: (typeof experience)[number]; i: number }) {
       <div className="paper-card p-6 transition hover:border-accent/40 md:p-7">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={`rounded-full px-2.5 py-1 font-semibold ${e.tag === "Current" ? "bg-accent text-white" : "bg-secondary"}`}>{e.tag}</span>
-          <span className="text-muted-foreground">{e.period}</span>
+          {e.period && <span className="text-muted-foreground">{e.period}</span>}
         </div>
         <h3 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{e.role}</h3>
         <div className="mt-1 text-sm"><span className="font-semibold">{e.org}</span> <span className="text-muted-foreground">· {e.where}</span></div>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{e.summary}</p>
         <AnimatePresence initial={false}>
-          {open && (
+          {open && e.more.length > 0 && (
             <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease }} className="overflow-hidden">
               {e.more.map(m => <li key={m} className="mt-3 border-l-2 border-accent/50 pl-3 text-sm leading-relaxed text-muted-foreground">{m}</li>)}
             </motion.ul>
@@ -653,9 +664,11 @@ function ExpItem({ e, i }: { e: (typeof experience)[number]; i: number }) {
         </AnimatePresence>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">{e.tech.map(t => <Chip key={t}>{t}</Chip>)}</div>
-          <button onClick={() => setOpen(o => !o)} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-accent">
-            {open ? <><Minus className="h-3.5 w-3.5" /> Less</> : <><Plus className="h-3.5 w-3.5" /> More</>}
-          </button>
+          {e.more.length > 0 && (
+            <button onClick={() => setOpen(o => !o)} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-accent">
+              {open ? <><Minus className="h-3.5 w-3.5" /> Less</> : <><Plus className="h-3.5 w-3.5" /> More</>}
+            </button>
+          )}
         </div>
       </div>
     </Reveal>
@@ -676,7 +689,7 @@ function Experience() {
               <h2 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">Where I've <em className="text-gradient pr-1">built and shipped.</em></h2>
               <p className="mt-5 text-muted-foreground">Industry, research and leadership roles across AI, robotics and data systems.</p>
               <div className="mt-8 grid grid-cols-2 gap-3">
-                <div className="paper-card p-4"><div className="font-display text-4xl"><CountUp to={5} /></div><div className="text-xs text-muted-foreground">roles</div></div>
+                <div className="paper-card p-4"><div className="font-display text-4xl"><CountUp to={6} /></div><div className="text-xs text-muted-foreground">roles</div></div>
                 <div className="paper-card p-4"><div className="font-display text-4xl"><CountUp to={3} /></div><div className="text-xs text-muted-foreground">countries</div></div>
               </div>
             </Reveal>
@@ -853,16 +866,16 @@ function Research() {
     { n: "01", label: "Meta-learning", where: "NUS · with Prof. Daren Ler", title: "Picking the right LLM strategy, automatically",
       body: "Benchmark zero-shot, few-shot and RAG across 7 sentiment datasets, extract task meta-features, then train a Random Forest meta-learner to predict the best strategy for a new task.",
       points: ["7 datasets, macro F1", "5 meta-features per task", "Beats trial-and-error baselines"], demo: <MetaDemo /> },
-    { n: "02", label: "VLM robotics", where: "CruvixAI", title: "Teaching a robot arm to follow plain English",
-      body: "A PyBullet arm picks objects off cluttered shelves while open-source VLMs ground instructions like “pick the red bottle on the left”. Systematic evals across instruction complexity and clutter density show exactly where grounding breaks.",
-      points: ["Similar-object confusion", "Vague-instruction sensitivity", "Partial occlusion"], demo: <RobotDemo /> },
+    { n: "02", label: "VLM robotics", where: "CruvixAI", title: "Teaching a robot to fetch what you ask for",
+      body: "A custom dual-arm robot drives through a simulated warehouse, asks a vision-language model what is on each shelf, and builds an inventory map. Name an item and it drives straight there, grasps it without disturbing its neighbours, and drops it at the station.",
+      points: ["18 cupboards, 3 aisles, 72 objects", "Scan-then-fetch controller", "Hosted vs on-device VLM trade-off", "Main failure: near-identical colours"], demo: <RobotDemo /> },
   ];
   const [tab, setTab] = useState(0);
   const th = threads[tab];
   const pubs = [
-    { status: "Published", year: "2024", title: "Portfolio Optimization using Mean-Variance Analysis", venue: "Innovative Research Thoughts · peer-reviewed, also on ResearchGate" },
-    { status: "In progress", year: "2026", title: "Meta-Learning for Automatic LLM Strategy Selection", venue: "NUS research assistantship" },
-    { status: "In progress", year: "2026", title: "Language-Conditioned Robotic Manipulation with VLMs", venue: "CruvixAI engineering research" },
+    { status: "Published", year: "2024", title: "Optimizing Portfolio Management using Mean-Variance Optimization in Python", venue: "Innovative Research Thoughts · peer-reviewed", href: "https://www.researchgate.net/publication/374937334_Optimizing_Portfolio_Management_using_Mean-Variance_Optimization_in_Python" },
+    { status: "Published", year: "2026", title: "Meta-Learning for Automatic LLM Strategy Selection", venue: "NUS research assistantship", href: "" },
+    { status: "Published", year: "2026", title: "Language-Conditioned Robotic Pick-and-Place in Cluttered Warehouse Shelves Using Open Vision-Language Models", venue: "CruvixAI · simulation study · PDF", href: "/papers/vlm-warehouse-pick-and-place.pdf" },
   ];
   return (
     <section id="research" className="relative overflow-hidden bg-foreground py-28 text-background">
@@ -906,14 +919,14 @@ function Research() {
           <div className="mb-4 text-xs font-medium uppercase tracking-wider text-white/50">Publications</div>
           <div className="divide-y divide-white/10 rounded-3xl border border-white/10">
             {pubs.map(p => (
-              <div key={p.title} className="group flex flex-col gap-2 p-5 transition hover:bg-white/[0.04] md:flex-row md:items-center md:gap-6 md:p-6">
+              <a key={p.title} href={p.href || undefined} target={p.href ? "_blank" : undefined} rel="noreferrer" className={`group flex flex-col gap-2 p-5 transition hover:bg-white/[0.04] md:flex-row md:items-center md:gap-6 md:p-6 ${p.href ? "cursor-pointer" : ""}`}>
                 <span className={`w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${p.status === "Published" ? "bg-emerald-400/15 text-emerald-300" : "bg-accent/20 text-[#f2a03d]"}`}>{p.status}</span>
                 <div className="flex-1">
                   <div className="font-display text-2xl leading-snug">{p.title}</div>
                   <div className="text-sm text-white/50">{p.venue}</div>
                 </div>
-                <div className="text-sm text-white/50">{p.year}</div>
-              </div>
+                <div className="flex items-center gap-3 text-sm text-white/50">{p.year}{p.href && <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 transition group-hover:border-accent group-hover:bg-accent group-hover:text-white"><ArrowUpRight className="h-4 w-4" /></span>}</div>
+              </a>
             ))}
           </div>
         </Reveal>
@@ -939,7 +952,14 @@ function StackCard({ p, i, n, progress }: { p: (typeof projects)[number]; i: num
           <ul className="mt-5 flex-1 space-y-2.5">
             {p.bullets.map(b => <li key={b} className="flex gap-2.5 text-[15px] leading-relaxed text-muted-foreground"><span className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent" />{b}</li>)}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-1.5">{p.tech.map(t => <Chip key={t}>{t}</Chip>)}</div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">{p.tech.map(t => <Chip key={t}>{t}</Chip>)}</div>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:bg-accent">
+                Visit {p.url.replace("https://", "")} <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
         </div>
         <div className="relative hidden min-h-[220px] overflow-hidden md:col-span-2 md:block" style={{ background: p.bg }}>
           <div className="absolute inset-0 dot-bg opacity-30" />
@@ -985,6 +1005,24 @@ function Recognition() {
           <Eyebrow>Recognition</Eyebrow>
           <h2 className="mt-5 font-display text-5xl leading-[1.02] md:text-7xl">Less slides, <em className="text-gradient pr-1">more building.</em></h2>
         </Reveal>
+        <div className="mb-4 grid gap-4 lg:grid-cols-3">
+          {featured.map((f, i) => (
+            <Reveal key={f.title} delay={i * 0.08}>
+              <motion.div whileHover={{ y: -6 }}
+                className={`relative h-full overflow-hidden rounded-[1.25rem] p-7 shadow-[var(--shadow-card)] ${f.tone === "dark" ? "bg-foreground text-background" : f.tone === "orange" ? "text-white" : "paper-card"}`}>
+                {f.tone === "orange" && <div className="absolute inset-0 bg-gradient-to-br from-[#f2a03d] to-accent" />}
+                {f.tone !== "light" && <div className="absolute inset-0 dot-bg opacity-20" />}
+                <div className="relative">
+                  <Award className={`h-6 w-6 ${f.tone === "dark" ? "text-accent" : f.tone === "orange" ? "text-white" : "text-accent"}`} />
+                  <div className="mt-6 font-display text-7xl leading-none">{f.big}</div>
+                  <div className={`text-sm ${f.tone === "light" ? "text-muted-foreground" : "opacity-75"}`}>{f.of}</div>
+                  <div className="mt-6 text-lg font-semibold leading-snug">{f.title}</div>
+                  <p className={`mt-2 text-sm leading-relaxed ${f.tone === "light" ? "text-muted-foreground" : "opacity-80"}`}>{f.body}</p>
+                </div>
+              </motion.div>
+            </Reveal>
+          ))}
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {honors.map((h, i) => (
             <Reveal key={h.title} delay={i * 0.07}>
@@ -1024,14 +1062,14 @@ const link = "font-medium text-accent underline underline-offset-2";
 const tree: Record<string, ChatNode> = {
   start: { say: ["Hey! I'm Sak, a tiny scripted version of Saksham.", "Who is this for?"],
     options: [{ label: "I'm hiring", next: "hire" }, { label: "Research collab", next: "research" }, { label: "Just curious", next: "curious" }] },
-  hire: { say: ["Nice. I'm looking for AI, ML and robotics internships.", "Short version: CruvixAI (VLM robotics), NUS (meta-learning research), Deloitte (real-time data pipelines). Python, PyTorch, HuggingFace, ROS, Next.js."],
+  hire: { say: ["Nice. I'm looking for AI, ML and robotics internships.", "Short version: NUS (meta-learning research), CruvixAI (VLM robotics), Deloitte (real-time data pipelines). Python, PyTorch, HuggingFace, ROS, Next.js."],
     options: [{ label: "Show me the work", next: "work" }, { label: "How do I reach you?", next: "contact" }] },
-  research: { say: ["Love that. Two live threads right now:", "1. Meta-learning that picks the best LLM prompting strategy per task.", "2. Grounding natural-language instructions into robot pick-and-place with VLMs."],
+  research: { say: ["Love that. Three published papers so far, across finance, LLMs and robotics.", "Main threads: meta-learning that picks the best LLM prompting strategy per task, and robots that use vision-language models to find and fetch objects."],
     options: [{ label: "See the live demos", next: "researchLink" }, { label: "How do I reach you?", next: "contact" }] },
-  curious: { say: ["Fair! Dalyell Scholar, Top 4 in a datathon and a hackathon, and I'm building ThinkPost, an AI LinkedIn content tool.", "Pro tip: press ⌘K (or Ctrl+K) anywhere on this site."],
+  curious: { say: [<>Fair! SEEK Top 100 Future Leader, Sydney Citizen Award, Dalyell Scholar, and I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className={link}>ThinkPost</a>, an AI LinkedIn content tool.</>, "Pro tip: press ⌘K (or Ctrl+K) anywhere on this site."],
     options: [{ label: "Show me the work", next: "work" }, { label: "Who are you, really?", next: "about" }] },
   work: { say: [<>Scroll to <a href="#projects" className={link}>What I'm building</a>. The cards stack as you scroll.</>], options: [{ label: "Start over", next: "start" }] },
-  researchLink: { say: [<>Head to <a href="#research" className={link}>Research</a>. The robot arm is actually animated by inverse kinematics.</>], options: [{ label: "Start over", next: "start" }] },
+  researchLink: { say: [<>Head to <a href="#research" className={link}>Research</a>. Both demos are live, and the robot arm is driven by real inverse kinematics.</>], options: [{ label: "Start over", next: "start" }] },
   about: { say: [<>Engineer, researcher, builder, organiser. <a href="#about" className={link}>Here's the longer version.</a></>], options: [{ label: "Start over", next: "start" }] },
   contact: { say: [<>Email is fastest: <a href={LINKS.email} className={link}>{EMAIL}</a>. I usually reply within a day.</>, <>Or find me on <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className={link}>LinkedIn</a>.</>],
     options: [{ label: "Start over", next: "start" }] },
@@ -1068,7 +1106,7 @@ function ChatBox() {
     <div className="paper-card overflow-hidden">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-foreground font-display text-lg italic text-background">S</span>
+          <img src="/saksham.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
           <div>
             <div className="text-sm font-semibold">Chat with Sak</div>
             <div className="text-xs text-muted-foreground">Usually knows the answer</div>
@@ -1147,9 +1185,9 @@ function ChatSection() {
 function About() {
   const selves = [
     { name: "The engineer", body: "Ships production systems: real-time dashboards at Deloitte, ThinkPost on Next.js and Supabase, serverless AWS backends." },
-    { name: "The researcher", body: "Asks why things fail. Meta-learning at NUS, VLM grounding at CruvixAI, a peer-reviewed paper on portfolio optimisation." },
+    { name: "The researcher", body: "Asks why things fail. Meta-learning at NUS, VLM robotics at CruvixAI, and three published papers across finance, LLMs and robotics." },
     { name: "The builder", body: "Robots, rovers and hackathon MVPs. If it can be prototyped in a weekend, it probably has been." },
-    { name: "The organiser", body: "Ran events for 100 to 200+ people at USYD Robotics and StartupLink, and judged the finals." },
+    { name: "The organiser", body: "Runs events at the Google Developers Club, and ran 100 to 200+ person events at USYD Robotics and StartupLink." },
   ];
   const edu = [
     { school: "University of Sydney", when: "Feb 2025 to Nov 2028", what: "Bachelor of Advanced Computing · Computational Data Science & Computer Science · Dalyell Scholar · UG High Honour Roll 2025",
@@ -1165,6 +1203,38 @@ function About() {
         <h2 className="mt-5 font-display text-5xl leading-[1.02] md:text-7xl">Four selves, <em className="text-gradient pr-1">one practice.</em></h2>
         <p className="mx-auto mt-5 max-w-xl text-muted-foreground">Research-first, engineering-honest. Tight loops between papers, code and the systems they run on.</p>
       </Reveal>
+      <div className="mb-4 grid gap-4 lg:grid-cols-5">
+        <Reveal className="lg:col-span-2">
+          <div className="relative h-full overflow-hidden rounded-[1.25rem] bg-foreground text-background">
+            <div className="relative h-72 overflow-hidden">
+              <motion.img src="/saksham-singapore.jpg" alt="Saksham at Marina Bay, Singapore" width={720} height={960} loading="lazy"
+                initial={{ scale: 1.15 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }}
+                className="h-full w-full object-cover object-[center_42%]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-foreground" />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-xs font-medium text-white backdrop-blur"><MapPin className="h-3 w-3" /> Marina Bay, Singapore · NUS exchange</span>
+            </div>
+            <div className="relative p-8 pt-2">
+            <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/30 blur-3xl" />
+            <p className="relative font-display text-4xl leading-[1.1] md:text-[2.6rem]">
+              I like problems that start as a <em className="text-gradient pr-1">research question</em> and end as something people can <em className="text-gradient pr-1">actually use.</em>
+            </p>
+            <div className="relative mt-10 grid grid-cols-2 gap-3 text-sm">
+              {[["From", "Jaipur, India"], ["Based in", "Sydney"], ["Exchange", "NUS, Singapore"], ["Open to", "Internships"]].map(([k, v]) => (
+                <div key={k} className="rounded-xl bg-white/[0.06] px-3.5 py-3"><div className="text-xs text-background/50">{k}</div><div className="mt-0.5 font-medium">{v}</div></div>
+              ))}
+            </div>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08} className="lg:col-span-3">
+          <div className="paper-card flex h-full flex-col justify-center space-y-5 p-8 text-[16px] leading-relaxed text-muted-foreground md:p-10">
+            <p>I grew up in <span className="font-medium text-foreground">Jaipur</span> and moved to Sydney to study Advanced Computing at the <span className="font-medium text-foreground">University of Sydney</span>, where I'm a Dalyell Scholar majoring in Computational Data Science and Computer Science. In 2026 I spent a semester on exchange at <span className="font-medium text-foreground">NUS</span> in Singapore, which turned into a research assistantship with Prof. Daren Ler on meta-learning for LLMs.</p>
+            <p>My work sits where research meets engineering. At <span className="font-medium text-foreground">CruvixAI</span> I built a simulated dual-arm robot that uses vision-language models to find and fetch items from cluttered warehouse shelves. At <span className="font-medium text-foreground">Deloitte</span> in Sydney I built a real-time dashboard tracking machines across four factories. On the side I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className="font-medium text-accent underline underline-offset-2">ThinkPost</a>, an AI tool for LinkedIn content.</p>
+            <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students. Along the way I've been named one of <span className="font-medium text-foreground">SEEK's Top 100 Future Leaders</span>, a Top 10 finalist for Quantium's AI & Data Science Future Leader Award, and received the <span className="font-medium text-foreground">Sydney Citizen Award</span>.</p>
+          </div>
+        </Reveal>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {selves.map((s, i) => (
           <Reveal key={s.name} delay={i * 0.06}>
@@ -1226,11 +1296,6 @@ function Closing({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
     <section id="contact" className="px-4 pb-6">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-foreground px-6 py-24 text-center text-background md:py-32">
         <div className="absolute -top-32 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-accent/40 blur-[110px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 flex overflow-hidden opacity-[0.06]">
-          <div className="flex shrink-0 gap-10 whitespace-nowrap font-display text-[9rem] italic leading-none" style={{ animation: "ticker 40s linear infinite" }}>
-            {Array.from({ length: 6 }, (_, i) => <span key={i}>Let's build ·</span>)}
-          </div>
-        </div>
         <Reveal className="relative">
           <div className="text-sm text-background/60">AI engineer, researcher and robotics builder</div>
           <h2 className="mx-auto mt-5 max-w-4xl font-display text-5xl leading-[1] md:text-8xl">
@@ -1244,6 +1309,9 @@ function Closing({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
             <button onClick={onCopy} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-medium transition hover:border-white/60">
               {copied ? <><Check className="h-4 w-4 text-emerald-400" /> Copied</> : <><Copy className="h-4 w-4" /> {EMAIL}</>}
             </button>
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-medium transition hover:border-white/60">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
           </div>
         </Reveal>
       </div>
@@ -1339,4 +1407,3 @@ function Index() {
     </MotionConfig>
   );
 }
-
