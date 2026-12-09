@@ -8,7 +8,7 @@ import {
   ArrowUpRight, ArrowDown, Mail, Linkedin, Phone, Github, MapPin, Plus, Minus,
   Bot, Microscope, Briefcase, Cpu, Rocket, Sparkles, Database, Gauge, Network, Wrench,
   Trophy, Award, GraduationCap, BookOpen, Send, Code2, Brain, Server, Sigma,
-  Command, Copy, Check, Search, CornerDownLeft, Menu,
+  Command, Copy, Check, Search, CornerDownLeft, Menu, Users, Hammer,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -257,7 +257,7 @@ function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5">
       <span className={`grid h-8 w-8 place-items-center rounded-full font-display text-lg italic ${light ? "bg-background text-foreground" : "bg-foreground text-background"}`}>S</span>
-      <span className="text-[15px] font-semibold tracking-tight">Build with Saksham</span>
+      <span className="text-[15px] font-semibold tracking-tight">Meet Saksham</span>
     </a>
   );
 }
@@ -385,7 +385,7 @@ function IdCard() {
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[#f2a03d] to-accent" />
         <div className="absolute inset-x-0 top-0 h-28 dot-bg opacity-30" />
         <div className="relative flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">
-          <span>Build with Saksham</span><span>ID · 2026</span>
+          <span>Meet Saksham</span><span>ID · 2026</span>
         </div>
         <div className="relative mx-auto mt-4 h-28 w-28 rounded-full bg-card p-1.5" style={{ transform: "translateZ(40px)" }}>
           <img src="/saksham.jpg" alt="Saksham Jain" width={400} height={400} className="h-full w-full rounded-full object-cover" />
@@ -1164,7 +1164,7 @@ function ChatBox() {
     else play(o.next);
   };
   return (
-    <div className="paper-card overflow-hidden">
+    <div className="paper-card flex h-full flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <div className="flex items-center gap-3">
           <img src="/saksham.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
@@ -1177,7 +1177,7 @@ function ChatBox() {
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Live
         </span>
       </div>
-      <div ref={boxRef} className="h-[380px] space-y-3 overflow-y-auto bg-surface px-5 py-5">
+      <div ref={boxRef} className="h-[380px] space-y-3 overflow-y-auto bg-surface px-5 py-5 lg:h-auto lg:min-h-[380px] lg:flex-1 lg:basis-0">
         <AnimatePresence initial={false}>
           {msgs.map((m, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}>
@@ -1216,10 +1216,10 @@ function ChatSection() {
   ];
   return (
     <section id="chat" className="mx-auto max-w-6xl px-6 py-28">
-      <div className="grid items-start gap-10 lg:grid-cols-2">
+      <div className="grid items-stretch gap-10 lg:grid-cols-[1.15fr_1fr]">
         <Reveal>
           <Eyebrow>One-to-one</Eyebrow>
-          <h2 className="mt-4 font-display text-5xl leading-[1.02] md:text-6xl">What can you <em className="text-gradient pr-1">build with me?</em></h2>
+          <h2 id="bwm" className="mt-4 font-display text-5xl leading-[1.02] md:text-[3.4rem] lg:whitespace-nowrap lg:text-[2.9rem] xl:text-[3.25rem]">What can you <em className="text-gradient whitespace-nowrap pr-1">build with me?</em></h2>
           <p className="mt-5 max-w-md text-muted-foreground">Pick a lane, or ask Sak first. Every card opens an email with the subject already filled in.</p>
           <div className="mt-8 space-y-3">
             {cards.map(c => (
@@ -1236,7 +1236,7 @@ function ChatSection() {
             ))}
           </div>
         </Reveal>
-        <Reveal delay={0.1}><ChatBox /></Reveal>
+        <Reveal delay={0.1} className="h-full"><ChatBox /></Reveal>
       </div>
     </section>
   );
@@ -1245,10 +1245,10 @@ function ChatSection() {
 /* ============================== About ============================== */
 function About() {
   const selves = [
-    { name: "The engineer", body: "Ships production systems: real-time dashboards at Deloitte, ThinkPost on Next.js and Supabase, serverless AWS backends." },
-    { name: "The researcher", body: "Asks why things fail. Meta-learning at NUS, VLM robotics at CruvixAI, and three published papers across finance, LLMs and robotics." },
-    { name: "The builder", body: "Robots, rovers and hackathon MVPs. If it can be prototyped in a weekend, it probably has been." },
-    { name: "The organiser", body: "Runs events at the Google Developers Club, and ran 100 to 200+ person events at USYD Robotics and StartupLink." },
+    { name: "The engineer", icon: Code2, body: "Ships production systems: real-time dashboards at Deloitte, ThinkPost on Next.js and Supabase, serverless AWS backends." },
+    { name: "The researcher", icon: Microscope, body: "Asks why things fail. Meta-learning at NUS, VLM robotics at CruvixAI, and three published papers across finance, LLMs and robotics." },
+    { name: "The builder", icon: Hammer, body: "Robots, rovers and hackathon MVPs. If it can be prototyped in a weekend, it probably has been." },
+    { name: "The organiser", icon: Users, body: "Runs events at the Google Developers Club, and ran 100 to 200+ person events at USYD Robotics and StartupLink." },
   ];
   const edu = [
     { school: "University of Sydney", when: "Feb 2025 to Nov 2028", what: "Bachelor of Advanced Computing · Majors in Computer Science & Computational Data Science · Dalyell Scholar · UG High Honour Roll 2025",
@@ -1314,8 +1314,8 @@ function About() {
             <div className="paper-card group relative h-full overflow-hidden p-6">
               <div className="absolute inset-0 translate-y-full bg-foreground transition-transform duration-500 ease-out group-hover:translate-y-0" />
               <div className="relative">
-                <div className="text-xs font-semibold text-accent">0{i + 1}</div>
-                <div className="mt-8 font-display text-3xl italic transition-colors duration-500 group-hover:text-background">{s.name}</div>
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white"><s.icon className="h-5 w-5" /></div>
+                <div className="mt-6 font-display text-3xl italic transition-colors duration-500 group-hover:text-background">{s.name}</div>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground transition-colors duration-500 group-hover:text-background/70">{s.body}</p>
               </div>
             </div>
