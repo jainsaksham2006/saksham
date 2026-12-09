@@ -1295,9 +1295,10 @@ function About() {
             <div className="mt-6 space-y-5 text-[16px] leading-relaxed text-muted-foreground">
               <p>I moved to Sydney for a <span className="font-medium text-foreground">Bachelor of Advanced Computing</span> at the <span className="font-medium text-foreground">University of Sydney</span>, majoring in Computer Science and Computational Data Science as a Dalyell Scholar. A 2026 exchange semester at <span className="font-medium text-foreground">NUS</span> in Singapore turned into a research assistantship with Prof. Daren Ler, teaching models to choose their own best strategy for a new task.</p>
               <p>I'm happiest where research meets engineering. At <span className="font-medium text-foreground">CruvixAI</span> I built a dual-arm warehouse robot that uses vision-language models to find and fetch items off cluttered shelves. At <span className="font-medium text-foreground">Deloitte</span> in Sydney I built a live dashboard tracking machines across four factories. And on the side I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className="font-medium text-accent underline underline-offset-2">ThinkPost</a>, an AI tool that turns rough ideas into LinkedIn posts.</p>
-              <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students. Along the way, that work has been recognised:</p>
+              <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students.</p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-7 border-t border-border pt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Honours</div>
+            <div className="mt-3 flex flex-wrap gap-2">
               {["SEEK Top 100 Future Leaders", "Quantium Top 10 Finalist", "Sydney Citizen Award", "Dalyell Scholar"].map((t, i) => (
                 <motion.span key={t} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.08 }}
                   className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background"><Award className="h-3.5 w-3.5 text-accent" />{t}</motion.span>
