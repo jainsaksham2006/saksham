@@ -449,7 +449,7 @@ function RotatingWord() {
 function Hero() {
   const ref = useRef<HTMLElement>(null);
   return (
-    <section id="top" ref={ref} className="relative overflow-hidden pt-32 pb-16 md:pt-40 lg:min-h-screen"
+    <section id="top" ref={ref} className="relative overflow-hidden pt-32 pb-16 md:pt-36 lg:min-h-screen"
       onMouseMove={e => {
         const r = ref.current!.getBoundingClientRect();
         ref.current!.style.setProperty("--x", `${e.clientX - r.left}px`);
@@ -464,7 +464,7 @@ function Hero() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <Eyebrow>Hello, I am Saksham 👋 · AI engineer & researcher</Eyebrow>
           </motion.div>
-          <h1 className="mt-7 font-display text-[clamp(3.3rem,8.2vw,7.6rem)] leading-[0.92] tracking-tight">
+          <h1 className="mt-6 font-display text-[clamp(3.3rem,7.6vw,7rem)] leading-[0.92] tracking-tight">
             <Words text="The researcher" delay={0.1} />
             <br />
             <Words text="who" delay={0.25} />
@@ -477,11 +477,17 @@ function Hero() {
           </motion.div>
 
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Dalyell Scholar studying Advanced Computing at the University of Sydney. I research LLM strategy selection at NUS and taught robot arms to follow plain English at CruvixAI.
+            className="mt-5 max-w-xl text-lg leading-relaxed text-foreground md:text-xl">
+            I build AI that sees, reasons and acts: robots that fetch what you ask for, models that pick their own strategy, and products people actually use.
           </motion.p>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }}
+            className="mt-4 flex max-w-2xl flex-wrap gap-1.5 text-[13px]">
+            {["Dalyell Scholar", "SEEK Top 100 Future Leader", "Sydney Citizen Award"].map(t => (
+              <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1.5 font-medium"><Award className="h-3.5 w-3.5 text-accent" />{t}</span>
+            ))}
+          </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }} className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic href={LINKS.email} className="rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background shadow-lg transition-colors hover:bg-accent">
               <Mail className="h-4 w-4" /> Email me directly
             </Magnetic>
@@ -531,36 +537,92 @@ function Marquee() {
 }
 
 /* ============================== Bento ============================== */
-function CitiesMap() {
-  const pts = [
-    { name: "Jaipur", note: "Roots", x: 70, y: 70, left: false },
-    { name: "Singapore", note: "NUS · Exchange + research", x: 170, y: 160, left: true },
-    { name: "Sydney", note: "USYD (main) · Deloitte", x: 270, y: 245, left: false },
-  ];
+const cities = [
+  { name: "Jaipur", short: "Roots", when: "Where it started", x: 70, y: 70, left: false,
+    title: "Grew up here",
+    points: ["Grew up in Jaipur, India", "Moved to Sydney in 2025 to study Advanced Computing at USYD"] },
+  { name: "Singapore", short: "Exchange · 2026", when: "Jan to May 2026", x: 170, y: 160, left: true,
+    title: "Exchange + research at NUS",
+    points: ["Exchange semester in Computer Science at NUS", "Research assistant to Prof. Daren Ler on meta-learning for LLMs", "Algorithms, ML, databases and statistical learning"] },
+  { name: "Sydney", short: "Main university", when: "2025 to 2028", x: 270, y: 245, left: false,
+    title: "University, work and community",
+    points: ["Advanced Computing at USYD as a Dalyell Scholar", "Technology Intern at Deloitte, 2025", "Google Developers Club, USYD Robotics, StartupLink", "SEEK Top 100 Future Leaders · Sydney Citizen Award"] },
+];
+
+function CitiesMap({ active, onPick }: { active: number; onPick: (i: number) => void }) {
   return (
     <svg viewBox="0 0 420 300" className="h-full w-full">
       {[["M70 70 Q 100 150 170 160", 0.2], ["M170 160 Q 260 150 270 245", 0.8]].map(([d, delay]) => (
         <g key={d as string}>
           <path d={d as string} fill="none" stroke="var(--border)" strokeWidth="2" />
-          <motion.path d={d as string} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="1 0" strokeLinecap="round"
+          <motion.path d={d as string} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round"
             initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, delay: delay as number, ease }} />
           <circle r="3.5" fill="var(--accent)">
             <animateMotion dur="3s" repeatCount="indefinite" path={d as string} />
           </circle>
         </g>
       ))}
-      {pts.map(p => (
-        <g key={p.name}>
-          <circle cx={p.x} cy={p.y} r="16" fill="var(--accent)" opacity="0.15">
-            <animate attributeName="r" values="8;20;8" dur="2.6s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.35;0;0.35" dur="2.6s" repeatCount="indefinite" />
-          </circle>
-          <circle cx={p.x} cy={p.y} r="6" fill="var(--foreground)" stroke="var(--card)" strokeWidth="3" />
-          <text x={p.left ? p.x - 14 : p.x + 16} y={p.left ? p.y + 22 : p.y - 3} textAnchor={p.left ? "end" : "start"} fontSize="15" fontWeight="600" fill="var(--foreground)">{p.name}</text>
-          <text x={p.left ? p.x - 14 : p.x + 16} y={p.left ? p.y + 39 : p.y + 14} textAnchor={p.left ? "end" : "start"} fontSize="11.5" fill="var(--muted-foreground)">{p.note}</text>
-        </g>
-      ))}
+      {cities.map((p, i) => {
+        const on = i === active;
+        const tx = p.left ? p.x - 16 : p.x + 18;
+        return (
+          <g key={p.name} onClick={() => onPick(i)} onMouseEnter={() => onPick(i)} className="cursor-pointer">
+            <circle cx={p.x} cy={p.y} r="30" fill="transparent" />
+            <circle cx={p.x} cy={p.y} r="16" fill="var(--accent)" opacity="0.15">
+              <animate attributeName="r" values="8;22;8" dur="2.6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.35;0;0.35" dur="2.6s" repeatCount="indefinite" />
+            </circle>
+            <circle cx={p.x} cy={p.y} r={on ? 9 : 6} fill={on ? "var(--accent)" : "var(--foreground)"} stroke="var(--card)" strokeWidth="3" style={{ transition: "all .3s" }} />
+            <text x={tx} y={p.left ? p.y + 24 : p.y - 3} textAnchor={p.left ? "end" : "start"} fontSize={on ? 17 : 15} fontWeight="700"
+              fill={on ? "var(--accent)" : "var(--foreground)"} style={{ transition: "all .3s" }}>{p.name}</text>
+            <text x={tx} y={p.left ? p.y + 41 : p.y + 15} textAnchor={p.left ? "end" : "start"} fontSize="11.5" fill="var(--muted-foreground)">{p.short}</text>
+          </g>
+        );
+      })}
     </svg>
+  );
+}
+
+function CityStory() {
+  const [active, setActive] = useState(2);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const id = window.setInterval(() => setActive(a => (a + 1) % cities.length), 4500);
+    return () => clearInterval(id);
+  }, [auto]);
+  const pick = (i: number) => { setAuto(false); setActive(i); };
+  const c = cities[active];
+  return (
+    <div className="flex h-full flex-col gap-4 md:flex-row">
+      <div className="flex flex-col md:w-[58%]">
+        <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Jaipur → Singapore → Sydney</div>
+        <div className="mt-2 h-[230px] md:h-[300px]"><CitiesMap active={active} onPick={pick} /></div>
+      </div>
+      <div className="flex flex-col rounded-2xl bg-surface p-6 md:w-[42%]">
+        <div className="flex gap-1">
+          {cities.map((x, i) => (
+            <button key={x.name} onClick={() => pick(i)} className={`relative h-1.5 flex-1 overflow-hidden rounded-full ${i === active ? "bg-accent/25" : "bg-border"}`} aria-label={x.name}>
+              {i === active && auto && <motion.span key={active} className="absolute inset-y-0 left-0 bg-accent" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 4.5, ease: "linear" }} />}
+              {i === active && !auto && <span className="absolute inset-0 bg-accent" />}
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={c.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }} className="mt-5 flex-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-accent">{c.when}</div>
+            <div className="mt-1 font-display text-4xl leading-none">{c.name}</div>
+            <div className="mt-2 text-sm font-semibold">{c.title}</div>
+            <ul className="mt-4 space-y-2.5">
+              {c.points.map(pt => (
+                <li key={pt} className="flex gap-2.5 text-sm leading-snug text-muted-foreground"><span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-accent" />{pt}</li>
+              ))}
+            </ul>
+          </motion.div>
+        </AnimatePresence>
+        <div className="mt-4 text-[11px] text-muted-foreground">Tap a city to explore</div>
+      </div>
+    </div>
   );
 }
 
@@ -591,9 +653,8 @@ function Bento() {
         <p className="max-w-sm text-muted-foreground">Three cities, two research threads, one habit: turning open questions into things that run.</p>
       </Reveal>
       <div className="grid gap-4 md:auto-rows-[190px] md:grid-cols-4">
-        <Reveal className={`${card} md:col-span-2 md:row-span-2`}>
-          <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Where I work from</div>
-          <div className="h-[260px] md:absolute md:inset-x-4 md:bottom-2 md:top-10 md:h-auto"><CitiesMap /></div>
+        <Reveal className={`${card} md:col-span-4 md:row-span-2`}>
+          <CityStory />
         </Reveal>
         <Reveal delay={0.05} className={card}>
           <div className="font-display text-7xl leading-none"><CountUp to={3} /></div>
@@ -615,7 +676,7 @@ function Bento() {
           </div>
         </Reveal>
         <Reveal delay={0.2} className={card}>
-          <div className="font-display text-7xl leading-none">Top 4<span className="text-accent">×2</span></div>
+          <div className="font-display text-6xl leading-none">Top 4<span className="text-accent">×2</span></div>
           <div className="mt-3 font-medium">Datathon and hackathon</div>
           <div className="text-sm text-muted-foreground">Fields of 200+ and 150+</div>
         </Reveal>
@@ -1227,10 +1288,21 @@ function About() {
           </div>
         </Reveal>
         <Reveal delay={0.08} className="lg:col-span-3">
-          <div className="paper-card flex h-full flex-col justify-center space-y-5 p-8 text-[16px] leading-relaxed text-muted-foreground md:p-10">
-            <p>I grew up in <span className="font-medium text-foreground">Jaipur</span> and moved to Sydney to study Advanced Computing at the <span className="font-medium text-foreground">University of Sydney</span>, where I'm a Dalyell Scholar majoring in Computational Data Science and Computer Science. In 2026 I spent a semester on exchange at <span className="font-medium text-foreground">NUS</span> in Singapore, which turned into a research assistantship with Prof. Daren Ler on meta-learning for LLMs.</p>
-            <p>My work sits where research meets engineering. At <span className="font-medium text-foreground">CruvixAI</span> I built a simulated dual-arm robot that uses vision-language models to find and fetch items from cluttered warehouse shelves. At <span className="font-medium text-foreground">Deloitte</span> in Sydney I built a real-time dashboard tracking machines across four factories. On the side I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className="font-medium text-accent underline underline-offset-2">ThinkPost</a>, an AI tool for LinkedIn content.</p>
-            <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students. Along the way I've been named one of <span className="font-medium text-foreground">SEEK's Top 100 Future Leaders</span>, a Top 10 finalist for Quantium's AI & Data Science Future Leader Award, and received the <span className="font-medium text-foreground">Sydney Citizen Award</span>.</p>
+          <div className="paper-card flex h-full flex-col justify-center p-8 md:p-10">
+            <p className="font-display text-3xl leading-snug md:text-[2.1rem]">
+              I'm Saksham, an AI engineer from Jaipur who likes building things that <em className="text-gradient pr-1">think, see and act.</em>
+            </p>
+            <div className="mt-6 space-y-5 text-[16px] leading-relaxed text-muted-foreground">
+              <p>I moved to Sydney to study Advanced Computing at the <span className="font-medium text-foreground">University of Sydney</span>, where I'm a Dalyell Scholar in Computational Data Science and Computer Science. A 2026 exchange semester at <span className="font-medium text-foreground">NUS</span> in Singapore turned into a research assistantship with Prof. Daren Ler, teaching models to choose their own best strategy for a new task.</p>
+              <p>I'm happiest where research meets engineering. At <span className="font-medium text-foreground">CruvixAI</span> I built a dual-arm warehouse robot that uses vision-language models to find and fetch items off cluttered shelves. At <span className="font-medium text-foreground">Deloitte</span> in Sydney I built a live dashboard tracking machines across four factories. And on the side I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className="font-medium text-accent underline underline-offset-2">ThinkPost</a>, an AI tool that turns rough ideas into LinkedIn posts.</p>
+              <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students. Along the way, that work has been recognised:</p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["SEEK Top 100 Future Leaders", "Quantium Top 10 Finalist", "Sydney Citizen Award", "Dalyell Scholar"].map((t, i) => (
+                <motion.span key={t} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.08 }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background"><Award className="h-3.5 w-3.5 text-accent" />{t}</motion.span>
+              ))}
+            </div>
           </div>
         </Reveal>
       </div>
