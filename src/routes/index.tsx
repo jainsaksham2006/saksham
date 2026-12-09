@@ -1251,7 +1251,7 @@ function About() {
     { name: "The organiser", body: "Runs events at the Google Developers Club, and ran 100 to 200+ person events at USYD Robotics and StartupLink." },
   ];
   const edu = [
-    { school: "University of Sydney", when: "Feb 2025 to Nov 2028", what: "Bachelor of Advanced Computing · Computational Data Science & Computer Science · Dalyell Scholar · UG High Honour Roll 2025",
+    { school: "University of Sydney", when: "Feb 2025 to Nov 2028", what: "Bachelor of Advanced Computing · Majors in Computer Science & Computational Data Science · Dalyell Scholar · UG High Honour Roll 2025",
       course: "Applied Data Science · Software Engineering & Design · Network Platforms · Operating Systems · Discrete Maths · Programming Languages · Computer Architecture" },
     { school: "National University of Singapore", when: "Jan 2026 to May 2026", what: "Exchange student, Computer Science, with a concurrent research assistantship under Prof. Daren Ler",
       course: "Algorithms · Machine Learning · Databases · Statistical Learning · Data Engineering" },
@@ -1293,7 +1293,7 @@ function About() {
               I'm Saksham, an AI engineer from Jaipur who likes building things that <em className="text-gradient pr-1">think, see and act.</em>
             </p>
             <div className="mt-6 space-y-5 text-[16px] leading-relaxed text-muted-foreground">
-              <p>I moved to Sydney to study Advanced Computing at the <span className="font-medium text-foreground">University of Sydney</span>, where I'm a Dalyell Scholar in Computational Data Science and Computer Science. A 2026 exchange semester at <span className="font-medium text-foreground">NUS</span> in Singapore turned into a research assistantship with Prof. Daren Ler, teaching models to choose their own best strategy for a new task.</p>
+              <p>I moved to Sydney for a <span className="font-medium text-foreground">Bachelor of Advanced Computing</span> at the <span className="font-medium text-foreground">University of Sydney</span>, majoring in Computer Science and Computational Data Science as a Dalyell Scholar. A 2026 exchange semester at <span className="font-medium text-foreground">NUS</span> in Singapore turned into a research assistantship with Prof. Daren Ler, teaching models to choose their own best strategy for a new task.</p>
               <p>I'm happiest where research meets engineering. At <span className="font-medium text-foreground">CruvixAI</span> I built a dual-arm warehouse robot that uses vision-language models to find and fetch items off cluttered shelves. At <span className="font-medium text-foreground">Deloitte</span> in Sydney I built a live dashboard tracking machines across four factories. And on the side I'm building <a href="https://thinkpost.ai" target="_blank" rel="noreferrer" className="font-medium text-accent underline underline-offset-2">ThinkPost</a>, an AI tool that turns rough ideas into LinkedIn posts.</p>
               <p>Outside of code I help run events at the Google Developers Club, and I've organised hackathons for 100+ students. Along the way, that work has been recognised:</p>
             </div>
