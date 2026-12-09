@@ -31,42 +31,41 @@
   --color-neon: var(--neon);
   --color-neon-2: var(--neon-2);
   --color-surface: var(--surface);
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.13 0 0);
-  --foreground: oklch(0.97 0 0);
-  --surface: oklch(0.17 0 0);
-  --card: oklch(0.16 0 0);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.16 0 0);
-  --popover-foreground: oklch(0.97 0 0);
-  --primary: oklch(0.70 0.18 255);
-  --primary-foreground: oklch(0.13 0 0);
-  --secondary: oklch(0.20 0 0);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.20 0 0);
-  --muted-foreground: oklch(0.62 0.005 250);
-  --accent: oklch(0.70 0.18 255);
-  --accent-foreground: oklch(0.13 0 0);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.97 0 0);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.70 0.18 255);
-  --neon: oklch(0.72 0.19 255);
-  --neon-2: oklch(0.78 0.15 235);
+  --radius: 1rem;
+  --background: #f5f0e6;
+  --foreground: #1a1714;
+  --surface: #fbf8f2;
+  --card: #fffdf8;
+  --card-foreground: #1a1714;
+  --popover: #fffdf8;
+  --popover-foreground: #1a1714;
+  --primary: #1a1714;
+  --primary-foreground: #f5f0e6;
+  --secondary: #ece5d6;
+  --secondary-foreground: #1a1714;
+  --muted: #ece5d6;
+  --muted-foreground: #6b635a;
+  --accent: #e0531f;
+  --accent-foreground: #fffdf8;
+  --destructive: #c0392b;
+  --destructive-foreground: #fffdf8;
+  --border: #e2d9c8;
+  --input: #e2d9c8;
+  --ring: #e0531f;
+  --neon: #e0531f;
+  --neon-2: #f2a03d;
 
-  --gradient-hero: radial-gradient(ellipse at top, color-mix(in oklab, var(--neon) 14%, transparent), transparent 60%),
-                   radial-gradient(ellipse at bottom right, color-mix(in oklab, var(--neon-2) 8%, transparent), transparent 55%);
-  --gradient-text: linear-gradient(135deg, oklch(0.97 0 0) 0%, var(--neon) 100%);
-  --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--neon) 35%, transparent);
-  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 5%) inset, 0 10px 40px -20px oklch(0 0 0 / 60%);
+  --gradient-hero: radial-gradient(ellipse at top, #fbe7d6, transparent 60%);
+  --gradient-text: linear-gradient(135deg, #e0531f 0%, #f2a03d 100%);
+  --shadow-glow: 0 20px 60px -25px rgba(224, 83, 31, 0.45);
+  --shadow-card: 0 1px 0 0 rgba(255,255,255,0.7) inset, 0 18px 40px -28px rgba(60, 40, 20, 0.35);
 }
 
 @layer base {
@@ -91,8 +90,7 @@
 }
 
 @utility glass-card {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 70%, transparent), color-mix(in oklab, var(--surface) 30%, transparent));
-  backdrop-filter: blur(12px);
+  background: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
   border-radius: 0.75rem;
@@ -107,21 +105,33 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
+    linear-gradient(to right, rgba(26, 23, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 23, 20, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 @utility lab-grid {
   background-image:
-    linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+    linear-gradient(rgba(26, 23, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 23, 20, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 
 
 
+
+@utility paper-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+@utility dot-bg {
+  background-image: radial-gradient(rgba(26, 23, 20, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
 
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.4; }
@@ -142,3 +152,4 @@
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100%); }
 }
+
